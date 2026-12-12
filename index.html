@@ -161,7 +161,7 @@ section{padding:72px 0}
 
 /* close-me dialog + drawer slide */
 .dlg{position:fixed;inset:0;background:rgba(38,48,74,.45);display:grid;place-items:center;z-index:100;padding:16px}
-.dlg[hidden]{display:none}
+.dlg[hidden],.dlg [hidden]{display:none}
 .dlg .win{max-width:420px;width:100%;margin:0;animation:pop .18s ease-out}
 .dlg .body{padding:22px;text-align:center}
 .dlg p{font:700 16px/1.4 "Space Mono",monospace;margin:0 0 18px}
@@ -315,6 +315,31 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
   .rv{opacity:1;transform:none;transition:none}
   .btn,.icon .ic,.dock a{transition:none}
 }
+
+/* ---------- desk objects: CRT monitor + bin ---------- */
+.desk{position:relative}
+.crt{position:absolute;left:-6px;bottom:28px;width:180px;border:0;background:none;padding:0;cursor:pointer;font:inherit;color:inherit;text-align:center}
+.crt-body{display:block;background:var(--tan-c);border:2px solid var(--navy);border-radius:16px 16px 10px 10px;padding:12px 12px 9px;box-shadow:var(--shadow);transition:transform .15s}
+.crt:hover .crt-body{transform:translateY(-3px)}
+.crt:active .crt-body{transform:translateY(1px);box-shadow:2px 2px 0 var(--navy)}
+.crt-screen{display:block;height:96px;background:#1c2638;border:2px solid var(--navy);border-radius:14px/20px;padding:8px 10px;text-align:left;font:11px/1.5 "Space Mono",monospace;color:#e9ddc4;overflow:hidden;position:relative;box-shadow:inset 0 0 22px rgba(0,0,0,.65)}
+.crt-screen::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(transparent 0 2px,rgba(0,0,0,.18) 2px 3px);pointer-events:none;border-radius:inherit}
+.crt-out{white-space:pre-wrap;word-break:break-word}
+.crt-out b{color:var(--tan);font-weight:700}
+.cur{display:inline-block;width:7px;height:12px;background:#e9ddc4;vertical-align:-2px;margin-left:1px;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+.crt-knobs{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.crt-knobs .brand{font:700 9px "Space Mono",monospace;letter-spacing:.08em;color:var(--coffee)}
+.crt-knobs span{display:flex;gap:6px}
+.crt-knobs i{width:8px;height:8px;border-radius:50%;background:var(--coffee);border:1.5px solid var(--navy)}
+.crt-knobs i.led{background:var(--primary)}
+.crt-neck{display:block;width:46px;height:12px;margin:0 auto;background:var(--tan);border:2px solid var(--navy);border-top:0}
+.crt-base{display:block;width:124px;height:12px;margin:0 auto;background:var(--tan);border:2px solid var(--navy);border-radius:6px 6px 3px 3px;box-shadow:3px 3px 0 var(--navy)}
+.crt-label{display:inline-block;margin-top:8px;font:700 12px "Space Mono",monospace;background:var(--surface-hi);padding:0 6px;color:var(--navy)}
+.crt:hover .crt-label,.crt:focus-visible .crt-label{background:var(--navy);color:var(--surface)}
+.icon.bin{border:0;background:none;padding:0;cursor:pointer}
+@media (max-width:1080px){.crt{display:none}}
+@media (prefers-reduced-motion:reduce){.cur{animation:none}.crt-body{transition:none}}
 </style>
 </head>
 <body>
@@ -364,7 +389,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
           <a class="icon" href="#toolkit"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>toolkit</span></a>
           <a class="icon" href="#journey"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>journey</span></a>
           <a class="icon" href="#contact"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>contact</span></a>
+          <button class="icon bin" type="button" id="binIcon"><div class="ic"><svg width="44" height="50" viewBox="0 0 44 50" fill="none" stroke="#25344f" stroke-width="2.4" stroke-linejoin="round"><path d="M6 12h32" stroke-linecap="round"/><path d="M16 12V7h12v5"/><path d="M9 12l3 33h20l3-33" fill="#d5b893"/><path d="M18 19v19M26 19v19" stroke-linecap="round"/></svg></div><span>bad ideas</span></button>
         </div>
+
+        <button class="crt" type="button" id="crt" aria-label="Retro computer. Click to run the next command.">
+          <span class="crt-body"><span class="crt-screen"><span class="crt-out" id="crtOut" aria-live="polite"></span><span class="cur" aria-hidden="true"></span></span><span class="crt-knobs"><span class="brand">M-OS 95</span><span><i class="led"></i><i></i></span></span></span>
+          <span class="crt-neck"></span><span class="crt-base"></span>
+          <span class="crt-label">click me</span>
+        </button>
       </div>
     </div>
   </div>
@@ -732,7 +764,28 @@ document.querySelectorAll('.win').forEach(w=>{
   no.addEventListener('click',hide);
   dlg.addEventListener('click',e=>{if(e.target===dlg)hide()});
   document.addEventListener('keydown',e=>{if(e.key==='Escape'&&!dlg.hidden)hide()});
+  window.sysMsg=function(t){msg.textContent=t;yes.hidden=true;no.textContent='ok';dlg.hidden=false;no.focus()};
 })();
+// Desk objects: CRT terminal (click for the next command) and the "bad ideas" bin
+(function(){
+  const out=document.getElementById('crtOut'),crt=document.getElementById('crt');
+  const cmds=[['whoami','mariyam. builds it, then tells it.'],['status','open to ai, full-stack and product roles'],['location','dubai, uae'],['ls ~/hats','engineer/  product/  creative/'],['coffee --level','refilling...'],['sudo hire mariyam','permission granted ✦']];
+  const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let i=0,timer=null;
+  function run(){
+    if(!out)return;
+    const [c,r]=cmds[i%cmds.length];i++;
+    clearInterval(timer);
+    const full='> '+c+'\n'+r;
+    if(calm){render(full);return}
+    let n=0;timer=setInterval(()=>{n++;render(full.slice(0,n));if(n>=full.length)clearInterval(timer)},38);
+  }
+  function render(t){const k=t.indexOf('\n');out.innerHTML='';const b=document.createElement('b');b.textContent=k<0?t:t.slice(0,k);out.appendChild(b);if(k>=0)out.appendChild(document.createTextNode(t.slice(k)))}
+  if(crt){crt.addEventListener('click',run);run()}
+  const bin=document.getElementById('binIcon');
+  if(bin)bin.addEventListener('click',()=>window.sysMsg&&window.sysMsg("it's empty. i only keep the good ones."));
+})();
+
 
 // Reveal on scroll
 (function(){
