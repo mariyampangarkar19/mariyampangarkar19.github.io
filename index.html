@@ -607,6 +607,52 @@ footer{background:var(--navy);color:#fff;border-top:0}
 .term .crt-out b{color:#c0c0c0;font-weight:400;text-shadow:none}
 .term .cur{width:9px;height:3px;background:#c0c0c0;vertical-align:-1px;margin-left:1px}
 .term:focus-visible{outline:2px dashed #c0c0c0}
+/* ---- chunky CRT on an old-school desk (folders live on the screen) ---- */
+.desktop .wrap{max-width:1300px}
+.desk{display:block}
+.monitor{max-width:1160px;position:relative;z-index:1}
+.mon-case{position:relative;background:linear-gradient(180deg,#f1ecdd 0%,#e2dac4 100%);border:3px solid var(--navy);border-radius:34px 34px 26px 26px;padding:30px 36px 16px;
+  box-shadow:inset -6px -8px 0 rgba(29,63,145,.10),inset 6px 6px 0 rgba(255,255,255,.75),10px 10px 0 var(--navy)}
+.mon-case::before{content:"";position:absolute;z-index:-1;left:14%;right:14%;top:-30px;height:44px;background:#d9d0b8;border:3px solid var(--navy);border-bottom:0;border-radius:40px 40px 0 0}
+.mon-screen{border-radius:30px/38px;padding:22px 22px 20px;box-shadow:0 0 0 10px #cfc6ad,0 0 0 13px var(--navy),inset 0 0 0 1px rgba(255,255,255,.25),inset 0 0 40px rgba(29,63,145,.25)}
+.scr-grid{display:grid;grid-template-columns:104px 1fr 104px;gap:14px;align-items:center}
+.mon-screen .icons{flex-direction:column;gap:22px;padding:0;align-items:center}
+.mon-screen .icon span{font-size:10px}
+.scr-main{min-width:0}
+.mon-chin{margin-top:22px;padding:0 4px}
+.mon-brand{background:var(--primary);color:#fff;padding:3px 12px;border:2px solid var(--navy);border-radius:999px;font-size:11px}
+.mon-vents{background:repeating-linear-gradient(90deg,rgba(29,63,145,.35) 0 3px,transparent 3px 8px)}
+.mon-knobs i{background:#f7f3e8}
+.mon-knobs i.led{background:var(--coffee)}
+.mon-stand{width:240px;max-width:40%;height:24px;margin:0 auto;background:#d3caae;border:3px solid var(--navy);border-top:0;border-radius:0 0 10px 10px;position:relative;z-index:0}
+/* desk */
+.desktable{position:relative;margin:0 -40px}
+.desk-items{position:absolute;left:0;right:0;top:-30px;height:30px;pointer-events:none}
+.mug{position:absolute;left:7%;bottom:0;width:34px;height:36px;background:var(--red);border:3px solid var(--navy);border-radius:4px 4px 8px 8px}
+.mug i{position:absolute;right:-14px;top:7px;width:12px;height:16px;border:3px solid var(--navy);border-left:0;border-radius:0 8px 8px 0}
+.keyboard{position:absolute;right:16%;bottom:0;width:250px;height:24px;background:repeating-linear-gradient(90deg,#f1ecdd 0 14px,var(--navy) 14px 16px),#f1ecdd;border:3px solid var(--navy);border-radius:6px 6px 3px 3px;box-shadow:inset 0 -5px 0 #cfc6ad}
+.mouse{position:absolute;right:9%;bottom:0;width:26px;height:18px;background:#f1ecdd;border:3px solid var(--navy);border-radius:12px 12px 6px 6px}
+.desk-top{height:26px;background:repeating-linear-gradient(90deg,rgba(0,0,0,.05) 0 2px,transparent 2px 22px),linear-gradient(#c58f5c,#a8713f);border:3px solid var(--navy);border-radius:8px;box-shadow:0 5px 0 #7d5129}
+.desk-front{display:flex;justify-content:space-between;margin:0 30px;height:46px;border:3px solid var(--navy);border-top:0;background:#b07a46}
+.drw{width:30%;max-width:220px;border-right:3px solid var(--navy);display:grid;place-items:center;background:#bd8752}
+.drw+.drw{border-right:0;border-left:3px solid var(--navy)}
+.drw i{width:46px;height:8px;background:var(--navy);border-radius:4px}
+.desktop.gridbg{padding:44px 0 0;align-items:flex-end}
+.desktop .hero-center{padding-top:20px}
+@media (max-width:900px){
+  .scr-grid{grid-template-columns:1fr;gap:16px}
+  .mon-screen .icons{flex-direction:row;flex-wrap:wrap;justify-content:center;gap:12px}
+  .mon-screen .icons.right{order:3}
+  .mon-case{padding:18px 14px 10px;border-radius:22px}
+  .mon-case::before{display:none}
+  .mon-screen{box-shadow:0 0 0 6px #cfc6ad,0 0 0 9px var(--navy)}
+  .desktable{margin:0 -8px}
+  .keyboard{width:140px;right:12%}.mouse{right:3%}.mug{left:4%}
+  .desk-front{margin:0 16px;height:34px}
+}
+.desktable{z-index:2}.pxheart{display:none}
+.mug{left:2.6%}
+@media (max-width:900px){.term{height:190px}.mon-case{box-shadow:inset -6px -8px 0 rgba(29,63,145,.10),inset 6px 6px 0 rgba(255,255,255,.75),5px 5px 0 var(--navy)}.mug{left:3%}}
 /* fixes: clock + brand digits in a clean font, softer section dividers */
 .clock,.mon-brand{font-family:Montserrat,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .mon-brand{font-size:12px;letter-spacing:.14em}
@@ -634,22 +680,22 @@ footer{background:var(--navy);color:#fff;border-top:0}
   <div class="desktop gridbg">
     <div class="wrap">
       <div class="desk">
-        <div class="icons left">
-          <button class="icon folderbtn" type="button" id="socialIcon" aria-haspopup="dialog"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>socials</span></button>
-          <a class="icon" href="#profile"><div class="ic"><div class="app">m</div></div><span>profile</span></a>
-          <a class="icon" href="#works"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>works</span></a>
-          <a class="icon" href="#package"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>package</span></a>
-        </div>
-
         <div class="hero-center">
           <span class="star" style="top:6px;left:2%"><svg><use href="#star"/></svg></span>
           <span class="star" style="top:200px;right:0;width:18px;height:18px"><svg><use href="#star"/></svg></span>
           <svg class="pxheart h1" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#f29bb2" stroke="#1d3f91" stroke-width=".35"/></svg>
           <svg class="pxheart h2" viewBox="0 0 7 6" aria-hidden="true"><path d="M1 0h2v1h1V0h2v1h1v2H6v1H5v1H4v1H3V5H2V4H1V3H0V1h1z" fill="#5b8fd6" stroke="#1d3f91" stroke-width=".35"/></svg>
-
           <div class="monitor">
             <div class="mon-case">
               <div class="mon-screen">
+                <div class="scr-grid">
+                  <nav class="icons left" aria-label="Desktop folders">
+          <button class="icon folderbtn" type="button" id="socialIcon" aria-haspopup="dialog"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>socials</span></button>
+          <a class="icon" href="#profile"><div class="ic"><div class="app">m</div></div><span>profile</span></a>
+          <a class="icon" href="#works"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>works</span></a>
+          <a class="icon" href="#package"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>package</span></a>
+                  </nav>
+                  <div class="scr-main">
                 <div class="scr-top">
                 <span class="kicker">AI engineer · product · creative</span>
                 <h1 class="name">Mariyam<br>Pangarkar<span class="o">.</span></h1>
@@ -665,21 +711,25 @@ footer{background:var(--navy);color:#fff;border-top:0}
                   <div class="term-bar"><span>C:\MARIYAM\cmd.exe</span><span class="term-hint" aria-hidden="true">click the window to run the next command ↵</span><span class="term-dots" aria-hidden="true"><i></i><i></i><i></i></span></div>
                   <button class="term" type="button" id="crt" aria-label="Terminal. Click to run the next command."><span class="crt-out" id="crtOut" aria-live="polite"></span></button>
                 </div>
-              </div>
-              <div class="mon-chin"><span class="mon-brand">M-OS 95</span><span class="mon-vents" aria-hidden="true"></span><span class="mon-knobs" aria-hidden="true"><i class="led"></i><i></i><i></i></span></div>
-            </div>
-            <div class="mon-neck" aria-hidden="true"></div>
-            <div class="mon-base" aria-hidden="true"></div>
-          </div>
-        </div>
-
-        <div class="icons right">
+                  </div>
+                  <nav class="icons right" aria-label="More desktop folders">
           <a class="icon" href="#toolkit"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>toolkit</span></a>
           <a class="icon" href="#journey"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>journey</span></a>
           <a class="icon" href="#contact"><div class="ic"><svg width="58" height="46"><use href="#folder"/></svg></div><span>contact</span></a>
           <button class="icon bin" type="button" id="binIcon"><div class="ic"><svg width="44" height="50" viewBox="0 0 44 50" fill="none" stroke="#1d3f91" stroke-width="2.4" stroke-linejoin="round"><path d="M6 12h32" stroke-linecap="round"/><path d="M16 12V7h12v5"/><path d="M9 12l3 33h20l3-33" fill="#f6f07a"/><path d="M18 19v19M26 19v19" stroke-linecap="round"/></svg></div><span>bad ideas</span></button>
+                  </nav>
+                </div>
+              </div>
+              <div class="mon-chin"><span class="mon-brand">M-OS 95</span><span class="mon-vents" aria-hidden="true"></span><span class="mon-knobs" aria-hidden="true"><i class="led"></i><i></i><i></i></span></div>
+            </div>
+            <div class="mon-stand" aria-hidden="true"></div>
+          </div>
+          <div class="desktable" aria-hidden="true">
+            <div class="desk-items"><span class="mug"><i></i></span><span class="keyboard"></span><span class="mouse"></span></div>
+            <div class="desk-top"></div>
+            <div class="desk-front"><span class="drw"><i></i></span><span class="drw"><i></i></span></div>
+          </div>
         </div>
-
       </div>
     </div>
   </div>
