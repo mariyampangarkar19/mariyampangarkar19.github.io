@@ -600,6 +600,13 @@ footer{background:var(--navy);color:#fff;border-top:0}
 .d-li{background:var(--primary)}.d-gh{background:var(--navy)}.d-mail{background:var(--red)}.d-web{background:var(--tan)}
 @media (max-width:900px){.desktop.gridbg{min-height:0;display:block}.win{border-width:4px;border-radius:12px}}
 
+/* old command prompt look for the terminal */
+.termwin{background:#000;border:3px solid var(--primary);border-radius:6px;box-shadow:4px 4px 0 var(--navy)}
+.term-bar{background:linear-gradient(90deg,#0a1f7a,#2456c2);text-transform:none;letter-spacing:.02em}
+.term{color:#c0c0c0;font:15px/1.5 "Courier New",Consolas,monospace;padding:10px 14px}
+.term .crt-out b{color:#c0c0c0;font-weight:400;text-shadow:none}
+.term .cur{width:9px;height:3px;background:#c0c0c0;vertical-align:-1px;margin-left:1px}
+.term:focus-visible{outline:2px dashed #c0c0c0}
 /* fixes: clock + brand digits in a clean font, softer section dividers */
 .clock,.mon-brand{font-family:Montserrat,sans-serif;font-weight:600;font-variant-numeric:tabular-nums;letter-spacing:.04em}
 .mon-brand{font-size:12px;letter-spacing:.14em}
@@ -1044,11 +1051,11 @@ document.querySelectorAll('.win').forEach(w=>{
   function draw(lines,typing){
     out.innerHTML='';
     lines.forEach((l,k)=>{
-      const b=document.createElement('b');b.textContent='> '+l[0];out.appendChild(b);
+      const b=document.createElement('b');b.textContent='C:\\MARIYAM> '+l[0];out.appendChild(b);
       if(l[1]!==undefined)out.appendChild(document.createTextNode('\n'+l[1]));
       out.appendChild(document.createTextNode('\n'));
     });
-    if(!typing){const b=document.createElement('b');b.textContent='> ';out.appendChild(b)}
+    if(!typing){const b=document.createElement('b');b.textContent='C:\\MARIYAM> ';out.appendChild(b)}
     const c=document.createElement('span');c.className='cur';c.setAttribute('aria-hidden','true');out.appendChild(c);
     out.parentNode.scrollTop=out.parentNode.scrollHeight;
   }
