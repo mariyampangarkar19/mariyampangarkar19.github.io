@@ -116,7 +116,7 @@ section+section{border-top:1.5px solid var(--ink)}
 /* profile */
 .profile{display:grid;grid-template-columns:clamp(180px,17vw,230px) minmax(0,1.4fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
 .photo{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:8px 8px 30px;box-shadow:var(--shadow);max-width:230px}
-.photo img{width:100%;aspect-ratio:480/509;object-fit:cover;filter:saturate(.9) contrast(1.02)}
+.photo img{width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;object-position:50% 30%;filter:saturate(.9) contrast(1.02)}
 .photo figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:600 17px var(--hand);text-transform:none;color:var(--muted)}
 .photo::before{content:"";position:absolute;left:50%;top:-10px;width:64px;height:18px;transform:translateX(-50%);background:rgba(213,184,147,.75);border:1px solid rgba(37,52,79,.25)}
 .bio .hi{font:600 clamp(28px,2.4vw,34px)/1 var(--hand);color:var(--ox);margin:0 0 4px;text-transform:none}
