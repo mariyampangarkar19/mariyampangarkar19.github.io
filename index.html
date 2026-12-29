@@ -124,14 +124,13 @@ section+section{border-top:1.5px solid var(--ink)}
 .bio p{max-width:52ch}
 .quote{font:italic 400 clamp(19px,1.6vw,23px)/1.35 var(--serif);border-left:2px solid var(--ox);padding-left:16px;margin-top:22px;color:var(--ink)}
 .idcard{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:26px 22px 18px;box-shadow:var(--shadow);
-  background-image:repeating-linear-gradient(transparent 0 27px,rgba(97,120,145,.18) 27px 28px);background-position:0 50px}
+}
 .idcard::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--ox)}
 .idcard h4{font:italic 400 26px var(--serif);text-transform:lowercase;margin:0 0 12px}
-.idcard dl{margin:0;display:grid;gap:10px}
-.idcard dt{font:600 10.5px var(--sans);letter-spacing:.14em;color:var(--soft)}
+.idcard dl{margin:0;display:grid;gap:0}
+.idcard dl>div{padding:9px 0;border-top:1px solid var(--line)}
+.idcard dt{font:600 11.5px var(--sans);letter-spacing:.12em;color:var(--ox)}
 .idcard dd{margin:0;font-weight:500}
-.idcard .avail{display:inline-flex;align-items:center;gap:7px}
-.idcard .avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f7a55;box-shadow:0 0 0 3px rgba(79,122,85,.18)}
 
 /* coats */
 .coats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
@@ -166,7 +165,7 @@ section+section{border-top:1.5px solid var(--ink)}
 .stamp{display:inline-block;font:600 10.5px var(--sans);letter-spacing:.14em;color:var(--ox);border:1.5px solid var(--ox);border-radius:4px;padding:2px 7px;margin-left:10px;vertical-align:middle;position:relative;top:-3px}
 .rows{margin:0;display:grid;gap:10px}
 .rows div{display:grid;grid-template-columns:96px 1fr;gap:12px;font-size:14.5px;line-height:1.55}
-.rows dt{font:600 10.5px var(--sans);letter-spacing:.12em;color:var(--soft);padding-top:4px}
+.rows dt{font:600 11px var(--sans);letter-spacing:.1em;color:var(--ox);padding-top:3px}
 .rows dd{margin:0}
 .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:16px}
 .chip{font:500 11.5px var(--mono);text-transform:none;padding:3px 9px;border:1px solid var(--line);border-radius:20px;background:var(--sheet);color:var(--muted)}
@@ -362,7 +361,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
             <div><dt>SWEET SPOT</dt><dd>Taking a product from idea to launch</dd></div>
             <div><dt>INDUSTRIES</dt><dd>Fintech · AI · Staffing and HR</dd></div>
             <div><dt>STUDIED</dt><dd>B.Tech ICT, DA-IICT (2023)</dd></div>
-            <div><dt>STATUS</dt><dd class="avail">Available immediately</dd></div>
+            <div><dt>STATUS</dt><dd>Available immediately</dd></div>
           </dl>
         </aside>
       </div>
