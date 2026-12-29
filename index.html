@@ -98,7 +98,7 @@ p{margin:0 0 1em}
 .fold .flap{transition:transform .2s;transform-origin:50% 100%}
 .fold:hover .flap{transform:scaleY(.86)}
 .wfoot{display:flex;justify-content:space-between;padding:8px 14px;border-top:1px dashed var(--line);font:500 11px var(--mono);color:var(--soft);text-transform:none}
-.note{position:absolute;z-index:3;left:-22px;bottom:-34px;background:var(--tan);border:1.5px solid var(--ink);padding:9px 14px 11px;
+.note{position:absolute;z-index:3;left:-22px;bottom:-34px;background:#f4e6a6;border:1.5px solid var(--ink);padding:9px 14px 11px;
   font:600 20px/1.05 var(--hand);text-transform:none;box-shadow:var(--shadow)}
 .note::before{content:"";position:absolute;left:50%;top:-9px;width:46px;height:15px;transform:translateX(-50%) rotate(-3deg);
   background:rgba(251,248,242,.7);border:1px solid var(--line)}
@@ -107,26 +107,26 @@ p{margin:0 0 1em}
 /* ---------- sections ---------- */
 section{padding:clamp(64px,10vh,120px) 0}
 section+section{border-top:1.5px solid var(--ink)}
-.sec-head{display:grid;grid-template-columns:minmax(120px,.28fr) 1fr;gap:clamp(16px,4vw,56px);margin-bottom:clamp(32px,5vh,56px);align-items:end}
-.label{font:500 12px var(--mono);color:var(--muted);text-transform:none;padding-bottom:10px;border-bottom:1.5px solid var(--ink);align-self:end}
+.sec-head{display:flex;flex-direction:column;align-items:flex-start;gap:18px;margin-bottom:clamp(32px,5vh,56px)}
+.label{font:500 12px var(--mono);color:var(--muted);text-transform:none;padding:0 28px 8px 0;border-bottom:1.5px solid var(--ink)}
 .label b{color:var(--ox);font-weight:500}
 .title{font-size:clamp(36px,5vw,68px);letter-spacing:-.02em;text-transform:lowercase}
 .lead{color:var(--muted);max-width:58ch;margin:14px 0 0;font-size:clamp(15px,1.1vw,17px)}
 
 /* profile */
-.profile{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.3fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
-.photo{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:10px 10px 34px;box-shadow:var(--shadow);max-width:340px}
+.profile{display:grid;grid-template-columns:clamp(180px,17vw,230px) minmax(0,1.4fr) minmax(0,.9fr);gap:clamp(24px,4vw,56px);align-items:start}
+.photo{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:8px 8px 30px;box-shadow:var(--shadow);max-width:230px}
 .photo img{width:100%;aspect-ratio:480/509;object-fit:cover;filter:saturate(.9) contrast(1.02)}
-.photo figcaption{position:absolute;left:0;right:0;bottom:6px;text-align:center;font:600 19px var(--hand);text-transform:none;color:var(--muted)}
-.photo::before{content:"";position:absolute;left:50%;top:-11px;width:84px;height:20px;transform:translateX(-50%);background:rgba(213,184,147,.75);border:1px solid rgba(37,52,79,.25)}
-.bio .hi{font:600 22px var(--hand);color:var(--ox);margin:0 0 2px;text-transform:none}
+.photo figcaption{position:absolute;left:0;right:0;bottom:4px;text-align:center;font:600 17px var(--hand);text-transform:none;color:var(--muted)}
+.photo::before{content:"";position:absolute;left:50%;top:-10px;width:64px;height:18px;transform:translateX(-50%);background:rgba(213,184,147,.75);border:1px solid rgba(37,52,79,.25)}
+.bio .hi{font:600 clamp(28px,2.4vw,34px)/1 var(--hand);color:var(--ox);margin:0 0 4px;text-transform:none}
 .bio h3{font-size:clamp(30px,3.4vw,44px);margin-bottom:18px}
 .bio p{max-width:52ch}
 .quote{font:italic 400 clamp(19px,1.6vw,23px)/1.35 var(--serif);border-left:2px solid var(--ox);padding-left:16px;margin-top:22px;color:var(--ink)}
 .idcard{position:relative;background:var(--sheet);border:1.5px solid var(--ink);padding:26px 22px 18px;box-shadow:var(--shadow);
   background-image:repeating-linear-gradient(transparent 0 27px,rgba(97,120,145,.18) 27px 28px);background-position:0 50px}
 .idcard::before{content:"";position:absolute;top:0;left:0;right:0;height:6px;background:var(--ox)}
-.idcard h4{font:600 26px var(--hand);text-transform:none;margin:0 0 10px}
+.idcard h4{font:italic 400 26px var(--serif);text-transform:lowercase;margin:0 0 12px}
 .idcard dl{margin:0;display:grid;gap:10px}
 .idcard dt{font:600 10.5px var(--sans);letter-spacing:.14em;color:var(--soft)}
 .idcard dd{margin:0;font-weight:500}
@@ -134,15 +134,15 @@ section+section{border-top:1.5px solid var(--ink)}
 .idcard .avail::before{content:"";width:7px;height:7px;border-radius:50%;background:#4f7a55;box-shadow:0 0 0 3px rgba(79,122,85,.18)}
 
 /* coats */
-.coats{display:grid;grid-template-columns:repeat(3,1fr);margin-top:clamp(56px,9vh,96px);border-top:1.5px solid var(--ink)}
+.coats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1.5px solid var(--ink)}
+.sec-head>div{width:100%}
+.sec-head.sub{margin-top:clamp(64px,10vh,112px);margin-bottom:clamp(24px,4vh,36px)}
+.subtitle{color:var(--ink);font-size:clamp(28px,3.4vw,44px);letter-spacing:-.015em;text-transform:lowercase}
 .coat{padding:26px clamp(16px,2.4vw,32px) 6px 0}
 .coat+.coat{padding-left:clamp(16px,2.4vw,32px);border-left:1px solid var(--line)}
 .coat .num{font:italic 400 44px/1 var(--serif);color:var(--ox);display:block;margin-bottom:10px}
 .coat h3{font-size:28px;text-transform:lowercase;margin-bottom:10px}
 .coat p{color:var(--muted);font-size:15px}
-.coats-head{display:flex;justify-content:space-between;align-items:baseline;gap:20px;flex-wrap:wrap}
-.coats-head h3{font-size:clamp(26px,2.8vw,36px);text-transform:lowercase}
-.coats-head p{color:var(--muted);margin:0;max-width:52ch}
 
 /* works: manila drawers */
 .tabs{display:flex;gap:6px;align-items:flex-end;margin-bottom:-1.5px;position:relative;z-index:2}
@@ -192,9 +192,7 @@ section+section{border-top:1.5px solid var(--ink)}
 .why div::before{content:counter(w,decimal-leading-zero);font:italic 400 30px var(--serif);color:var(--ox);display:block;margin-bottom:8px}
 .why b{display:block;font:600 21px/1.2 var(--serif);text-transform:lowercase;margin-bottom:8px}
 .why p{color:var(--muted);font-size:15px;margin:0}
-.whywrap{counter-reset:w;margin-top:clamp(56px,9vh,96px)}
-.whywrap h3{font-size:clamp(26px,2.8vw,36px);text-transform:lowercase;margin-bottom:6px}
-.whywrap>p{color:var(--muted);margin-bottom:28px}
+.whywrap .why{counter-reset:w}
 
 /* journey */
 .tl{list-style:none;margin:0;padding:0;position:relative}
@@ -240,7 +238,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
 
 /* ---------- responsive ---------- */
 @media (max-width:1080px){
-  .profile{grid-template-columns:minmax(0,.9fr) minmax(0,1.3fr)}
+  .profile{grid-template-columns:clamp(170px,22vw,220px) minmax(0,1.4fr)}
   .idcard{grid-column:1/-1;max-width:none}
   .idcard dl{grid-template-columns:repeat(3,1fr)}
   .why{grid-template-columns:repeat(2,1fr)}
@@ -249,8 +247,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
   .hero{min-height:auto}
   .hero .wrap{grid-template-columns:1fr}
   .deskwin{max-width:560px}
-  .sec-head{grid-template-columns:1fr;gap:14px}
-  .label{justify-self:start;padding-right:24px}
   .tk{grid-template-columns:1fr}
   .coats{grid-template-columns:1fr}
   .coat+.coat{padding-left:0;border-left:0;border-top:1px solid var(--line)}
@@ -264,7 +260,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
 @media (max-width:640px){
   body{font-size:15.5px}
   .profile{grid-template-columns:1fr}
-  .photo{max-width:260px}
+  .photo{max-width:200px}
   .idcard dl{grid-template-columns:1fr 1fr}
   .why{grid-template-columns:1fr}
   .legend div{grid-template-columns:1fr;gap:4px}
@@ -311,7 +307,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
   <section class="hero" aria-label="Intro">
     <div class="wrap">
       <div>
-        <p class="kicker">AI engineer <i></i> product <i></i> creative</p>
         <h1 class="name">Mariyam<br>Pangarkar<span class="dot">.</span></h1>
         <p class="tagline">engineer, product and design. <span class="uline">one hire.<svg viewBox="0 0 120 14" preserveAspectRatio="none" aria-hidden="true"><path d="M2 9 C 22 4, 44 12, 64 7 S 104 4, 118 8"/></svg></span></p>
         <p class="sub">I build products from scratch, from the interface people touch to the system underneath, and I care how it feels to use.</p>
@@ -373,11 +368,14 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
       </div>
 
       <div id="package" class="rv">
-        <div class="coats-head" style="margin-top:clamp(56px,9vh,96px)">
-          <h3>some of the coats i wear<span class="dot">.</span></h3>
-          <p>Engineer, lead, creative: three hats that usually belong to three different people. I wear all of them.</p>
+        <div class="sec-head sub">
+          <span class="label">the full package</span>
+          <div>
+            <h3 class="subtitle">some of the coats i wear<span class="dot">.</span></h3>
+            <p class="lead">Engineer, lead, creative: three hats that usually belong to three different people. I wear all of them.</p>
+          </div>
         </div>
-        <div class="coats" style="margin-top:22px">
+        <div class="coats">
           <div class="coat"><span class="num">01</span><h3>build<span class="dot">.</span></h3><p>Production AI and full-stack systems: LLM agents for trade screening and compliance, a Google-grounded analyst with English and Arabic voice, a production RAG chatbot, Node and Python services on AWS.</p></div>
           <div class="coat"><span class="num">02</span><h3>lead<span class="dot">.</span></h3><p>At ShareMatch I was the main liaison between the dev team and stakeholders: turned Shariah-compliance requirements into specs, owned architecture calls, kept product, compliance and partners aligned.</p></div>
           <div class="coat"><span class="num">03</span><h3>create<span class="dot">.</span></h3><p>For The Staffing Factory I plan the paid ads, run the social content calendar and make the designs, alongside building their custom CRM and the automations behind it.</p></div>
@@ -586,8 +584,13 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
 
       <div class="whywrap rv">
         <div class="aud aud-uae" hidden>
-          <h3>built for here<span class="dot">.</span></h3>
-          <p>Based in Dubai, and used to building for the people who live and work here.</p>
+          <div class="sec-head sub">
+            <span class="label">why me</span>
+            <div>
+              <h3 class="subtitle">built for here<span class="dot">.</span></h3>
+              <p class="lead">Based in Dubai, and used to building for the people who live and work here.</p>
+            </div>
+          </div>
           <div class="why">
             <div><b>Bilingual products</b><p>Experience building for both English and Arabic speaking users.</p></div>
             <div><b>Compliance-minded</b><p>Comfortable building where the rules matter: finance, data and privacy.</p></div>
@@ -596,12 +599,17 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
           </div>
         </div>
         <div class="aud aud-gen">
-          <h3>what sets me apart<span class="dot">.</span></h3>
-          <p>The short version of why I'm a useful person to have on a team.</p>
+          <div class="sec-head sub">
+            <span class="label">why me</span>
+            <div>
+              <h3 class="subtitle">what sets me apart<span class="dot">.</span></h3>
+              <p class="lead">The short version of why I'm a useful person to have on a team.</p>
+            </div>
+          </div>
           <div class="why">
             <div><b>Whole product, one person</b><p>Interface, frontend, backend, database and system design, so nothing waits on a handoff.</p></div>
-            <div><b>AI with guardrails</b><p>Grounded answers, clear limits and a human in the loop wherever it matters.</p></div>
-            <div><b>Speaks both sides</b><p>The bridge between the dev team and stakeholders, from requirements to release.</p></div>
+            <div><b>AI that stays honest</b><p>The AI I ship answers from real sources and hands risky calls to a person: live cited search in Hal AI, and a help bot that only answers from the FAQ library.</p></div>
+            <div><b>Turns business rules into specs</b><p>At ShareMatch I turned Shariah-compliance requirements into specs the dev team could build, and kept product, compliance and partners on the same page.</p></div>
             <div><b>Builds and tells it</b><p>Ships the feature, then plans the ads, writes the content and designs the posts.</p></div>
           </div>
         </div>
@@ -630,7 +638,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0;
   <!-- CONTACT -->
   <section id="contact" class="contact">
     <div class="wrap">
-      <div class="sec-head" style="grid-template-columns:1fr;margin-bottom:24px"><span class="label" style="justify-self:start;padding-right:28px"><b>05</b> / contact</span></div>
+      <div class="sec-head" style="margin-bottom:24px"><span class="label"><b>05</b> / contact</span></div>
       <h2>bring me the<br>messy problem<span class="dot">.</span></h2>
       <p>The one that needs code, a plan and a story. Open to AI, engineering and product roles in the UAE, and also Europe and India. Resume on request.</p>
       <div class="cta-row">
