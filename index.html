@@ -39,6 +39,7 @@ p{margin:0 0 1em}
 .wrap{width:min(var(--max),100% - 2*var(--gut));margin-inline:auto}
 .dot{color:var(--pri)}
 :focus-visible{outline:3px solid var(--pri);outline-offset:3px;border-radius:12px}
+[hidden]{display:none!important}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 
 /* state layer + ripple, shared by everything you can press */
@@ -351,7 +352,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0 
             <div class="fact"><span>based in</span><b>Dubai, UAE</b></div>
             <div class="fact"><span>open to</span><b>AI, full-stack and product roles</b></div>
             <div class="fact"><span>studied</span><b>B.Tech ICT, DA-IICT</b></div>
-            <div class="fact"><span>status</span><b>Available now</b></div>
+            <div class="fact"><span>status</span><b class="aud-gen">Available now</b><b class="aud-uae" hidden>Available now, on a UAE residence visa</b></div>
           </div>
         </div>
       </div>
@@ -359,7 +360,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0 
       <div id="package" class="rv">
         <h3 class="h-sub">dev, product, design<span class="dot">.</span></h3>
         <div class="tiles">
-          <div class="tile t1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></div><h4>build</h4><p>AI and full-stack systems in production: LLM agents, a bilingual AI analyst, a RAG help bot and the services behind them.</p></div>
+          <div class="tile t1"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 7l-5 5 5 5M16 7l5 5-5 5M13.5 4l-3 16"/></svg></div><h4>build</h4><p>AI and full-stack systems in production: LLM agents, a bilingual AI analyst and a RAG help bot, built to answer from real sources and hand risky calls to a person.</p></div>
           <div class="tile t2"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4.5"/><circle cx="12" cy="12" r="1" fill="currentColor"/></svg></div><h4>product</h4><p>I turn business and compliance rules into specs a team can build, and study how people use a product before I change it.</p></div>
           <div class="tile t3"><div class="ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1.2-4.6L15.6 5a2 2 0 0 1 2.8 0l.6.6a2 2 0 0 1 0 2.8L8.6 18.8z"/><path d="M13.8 6.8l3.4 3.4"/></svg></div><h4>design</h4><p>I design the screens and the design system behind them, then build what I designed.</p></div>
         </div>
@@ -519,26 +520,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0 
         <div class="cloud" id="cloud" aria-label="Skills"><span class="w3" data-c="ai">Gemini</span><span class="w2" data-c="ai">LangGraph</span><span class="w4" data-c="be">GraphQL</span><span class="w1" data-c="ai be">Python</span><span class="w3" data-c="fe">React</span><span class="w4" data-c="fe">Flutter</span><span class="w3" data-c="ai">RAG</span><span class="w4" data-c="data">Supabase</span><span class="w2" data-c="be fe">TypeScript</span><span class="w4" data-c="fe">Angular</span><span class="w3" data-c="ai data">ChromaDB</span><span class="w4" data-c="ai">MCP</span><span class="w2" data-c="data">AWS</span><span class="w4" data-c="fe">Material 3</span><span class="w3" data-c="be">Node.js</span><span class="w1" data-c="ai">LLM agents</span><span class="w4" data-c="be">WebSockets</span><span class="w3" data-c="fe">Next.js</span><span class="w4" data-c="be">n8n</span><span class="w2" data-c="data">SQL</span><span class="w4" data-c="data">Docker</span><span class="w3" data-c="data">PostgreSQL</span><span class="w4" data-c="data">Tableau</span><span class="w3" data-c="ai">LangChain</span><span class="w4" data-c="be">Playwright</span><span class="w3" data-c="fe">UI design</span><span class="w4" data-c="fe">Tailwind</span><span class="w4" data-c="be">Django</span><span class="w4" data-c="ai">Claude</span><span class="w4" data-c="data">DynamoDB</span><span class="w4" data-c="data">GitHub Actions</span><span class="w4" data-c="fe">Brand visuals</span></div>
       </div>
 
-      <div class="whywrap rv">
-        <div class="aud aud-uae" hidden>
-          <h3 class="h-sub">built for here<span class="dot">.</span></h3>
-          <div class="why">
-            <div><b>bilingual products</b><p>I've built for English and Arabic speaking users.</p></div>
-            <div><b>compliance-minded</b><p>Comfortable where the rules matter: finance, data and privacy.</p></div>
-            <div><b>skills that travel</b><p>Payments, onboarding and data-heavy products.</p></div>
-            <div><b>local and ready</b><p>In Dubai on a UAE residence visa, and free to start now.</p></div>
-          </div>
-        </div>
-        <div class="aud aud-gen">
-          <h3 class="h-sub">what sets me apart<span class="dot">.</span></h3>
-          <div class="why">
-            <div><b>whole product, one person</b><p>Interface to database, so nothing waits on a handoff.</p></div>
-            <div><b>ai that stays honest</b><p>Answers from real, cited sources, and risky calls go to a person.</p></div>
-            <div><b>rules into specs</b><p>I turn compliance and business rules into specs a team can build.</p></div>
-            <div><b>designs what i build</b><p>What ships matches what was planned, because I do both.</p></div>
-          </div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -641,7 +622,7 @@ footer .wrap{display:flex;justify-content:space-between;gap:12px;padding:18px 0 
   b.addEventListener('click',()=>{const m=b.dataset.mail;(navigator.clipboard?navigator.clipboard.writeText(m):Promise.reject()).then(()=>say('email copied: '+m)).catch(()=>{location.href='mailto:'+m})});
 })();
 // Region-aware strip: UAE visitors (device time zone, or ?for=uae) see the Gulf version
-try{var q=new URLSearchParams(location.search).get('for');var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');var uae=q?q==='uae':tz==='Asia/Dubai';if(uae){document.querySelector('.aud-uae').hidden=false;document.querySelector('.aud-gen').hidden=true}}catch(e){}
+try{var q=new URLSearchParams(location.search).get('for');var tz=(Intl.DateTimeFormat().resolvedOptions().timeZone||'');var uae=q?q==='uae':tz==='Asia/Dubai';if(uae){document.querySelectorAll('.aud-uae').forEach(e=>e.hidden=false);document.querySelectorAll('.aud-gen').forEach(e=>e.hidden=true)}}catch(e){}
 // Pop-ups: socials folder and the bad-ideas bin
 (function(){
   function wire(dlg,openers,closers){let from=null;
