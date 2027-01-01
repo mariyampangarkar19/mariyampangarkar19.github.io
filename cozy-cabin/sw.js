@@ -1,5 +1,5 @@
 // Offline support: pages come from the network first, built assets from the cache first.
-const CACHE = "nook-v8";
+const CACHE = "nook-v9";
 self.addEventListener("install", () => self.skipWaiting());
 self.addEventListener("activate", e => {
   e.waitUntil(
