@@ -1,5 +1,5 @@
 # mariyampangarkar19.github.io
 
-Personal portfolio of Mariyam Pangarkar, a Full Stack AI Engineer, building end to end production systems with LLM agents and RAG systems for fintech.
+Portfolio of Mariyam Pangarkar, a Dubai-based engineer with a soft spot for product and design.
 
-Live at https://mariyampangarkar19.github.io. It's a single static page (`index.html`) with no build step.
+Live at https://mariyampangarkar19.github.io. The home page is a click-through deck (`index.html`); the previous layout lives at `classic.html`. Plain static files, no build step.
